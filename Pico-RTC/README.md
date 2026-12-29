@@ -1,6 +1,8 @@
 # Pico RTC <a href='https://ko-fi.com/christianjameswatkins' target='_blank'><img height='35' align='right' style='border:0px;height:46px;' src='https://storage.ko-fi.com/cdn/kofi1.png?v1' border='0' alt='Buy Me a Coffee at ko-fi.com' /></a>
 
-This project uses a 16x2 I2C LCD display connected to a Pico W to show the current date and time synchronized from an NTP host.
+This project uses a 16x2 I2C LCD display connected to a Pico W to show the current date and time synchronized from an NTP host, with a counter for the working day. It finds its own time zone, applies daylight saving, and is set up from a web page.
+
+<img src="images/web-interface.png" width="450" alt="The settings page, with a live copy of the LCD, time zone, working week and display options">
 
 ## 16×2 I2C LCD Display
 
@@ -21,15 +23,57 @@ The connection between the Raspberry Pi Pico and I2C LCD is straightforward as s
 
 ## MicroPython Code
 
-Copy `main.py`, `secrets.py` and the `lib` folder to the Pico W.
+You need MicroPython 1.21 or newer on the Pico W.
 
-The time is synced from NTP when the Pico starts and every 6 hours after that. You can change this with `RESYNC_INTERVAL` in `main.py`. The Pico keeps the time in UTC and converts it to UK time, so it moves between GMT and BST by itself.
+1. Update the Wi-Fi SSID and password in `secrets.py` with your network details.
+2. Copy `main.py`, `secrets.py`, the `lib` folder and the `web` folder to the top level of the Pico W. The `images` and `tools` folders are not needed on the Pico.
+3. Restart the Pico. The LCD shows the address of the settings page for 5 seconds, and it is also printed in the Thonny console:
 
-`secrets.py` is used to set up the Wi-Fi network by providing the SSID and password. You will need to update the Wi-Fi SSID and password in the code with your network details.
-
-`calculate_countdown` is used to create a countdown to 09:00 Monday to Friday (the time I start work), and 17:00 (the time I finish work) once it reaches 09:00, and back to 09:00 when it reaches 17:00. On Friday/Saturday/Sunday it will count down to 09:00 on the following Monday.
-
-The `Handle backlight` section turns off the LCD's backlight between 23:00 and 07:30 so it doesn't disturb you at night.
 ```
-if (t[tm_hour] >= 23 and t[tm_min] >= 00) or (t[tm_hour] < 7) or (t[tm_hour] == 7 and t[tm_min] < 30)
+IP address: 192.168.1.42
+Settings page: http://192.168.1.42  or  http://deskclock.local
 ```
+
+Open that address on any device on the same Wi-Fi. The `deskclock.local` name works on most networks.
+
+If you are updating from an older version, close any old `main.py` tabs in Thonny first. The Run button runs the open tab, not the file on the Pico.
+
+## Web Interface
+
+There is no password, so anyone on your network can change the settings. Don't make the clock available from the internet.
+
+### Time zone
+
+The clock can detect its time zone from its internet connection, or you can choose a country, and an area for countries with more than one time zone. Daylight saving is applied automatically, and the page shows when the clocks next change.
+
+<img src="images/country-and-area.png" width="450" alt="Choosing United States and Los Angeles as the country and area">
+
+Detection uses [ip-api.com](https://ip-api.com), which is free for non-commercial use. A VPN on your router will give it the wrong location; choose the country yourself in that case.
+
+### Working week
+
+Set the working days, with separate hours for each day. A finish time earlier than the start time means the shift ends the next day.
+
+During work the counter next to the bell counts down to home time. Before work it can show one of these:
+
+| Option | Example at 07:30 for a 09:00 start |
+| ------------- | ------------- |
+| Count up to work | `-01:30`, rising to zero |
+| Time left until work | `01:30`, falling to zero |
+| Time since you finished | `14:30`, and rising |
+
+Gaps of 100 hours or more show as days and hours, such as `-4d06h`. The backlight can also flash at work time and home time.
+
+### Display
+
+- Date as DD/MM/YYYY, MM/DD/YYYY or YYYY/MM/DD, with a 2 or 4 digit year.
+- 12 or 24 hour clock. In 12 hour mode the time ends in `a` or `p`.
+- Seconds on the time, on the counter, or on neither. There isn't room on the LCD for both.
+- The last part of the IP address at the top right, so `192.168.1.42` shows as `42`.
+- The hours when the backlight is off, 23:00 to 07:30 by default, or always on.
+
+## How It Works
+
+- The time is synced from NTP when the Pico starts and every 6 hours after that. You can change this with `RESYNC_SECONDS` in `main.py`, and the time servers with `NTP_HOSTS`.
+- The Pico keeps the time in UTC and converts it using the rules in `web/zones.txt`. If a country changes its rules, run `pip install -U tzdata` and `python tools/make_zones.py` on a computer, then copy the new `web/zones.txt` to the Pico.
+- Settings are saved in `settings.json` on the Pico. Delete it to go back to the defaults.

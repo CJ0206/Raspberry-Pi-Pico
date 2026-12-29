@@ -18,6 +18,8 @@ This project used the [Pico RGB Keypad Base](https://shop.pimoroni.com/products/
 
 ## [Pico RTC](Pico-RTC)
 
-This project uses a 16x2 I2C LCD display connected to a Pico W to show the current date and time in the UK, it automatically adjusts between GMT and BST. See the [project page](Pico-RTC).
+This project uses a 16x2 I2C LCD display connected to a Pico W to show the current date and time, and a counter for the working day. It detects its time zone, adjusts for daylight saving, and has a web interface for its settings. See the [project page](Pico-RTC).
 
-![image](https://github.com/CJ0206/Raspberry-Pi-Pico/assets/8594588/86e343ee-9220-401e-8f7f-2fea7113c469)
+| Hardware | Web Interface |
+| -- | -- |
+| ![image](https://github.com/CJ0206/Raspberry-Pi-Pico/assets/8594588/86e343ee-9220-401e-8f7f-2fea7113c469) | <img src="Pico-RTC/images/web-interface.png" width="300" alt="Pico RTC settings page"> |

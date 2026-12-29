@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Desk clock settings</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect y='3' width='16' height='10' rx='1' fill='%231d3fbf'/><path d='M4 6v4M8 6v1M8 9v1M12 6v4' stroke='white' stroke-width='1.6'/></svg>">
+<style>
+:root{--page:#dfe5ea;--panel:#f7f9fa;--ink:#15212b;--soft:#51616e;--line:#b4c0ca;--key:#1d3fbf;--on-key:#fff;--track:#cfd8df;--bad:#a3211b;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--page:#1a242d;--panel:#24313c;--ink:#e8eef2;--soft:#a5b4c0;--line:#4a5b69;--key:#8fa6ff;--on-key:#101a3d;--track:#384753;--bad:#ff9d94;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:1rem/1.5 Seravek,"Gill Sans Nova",Ubuntu,Calibri,"Segoe UI",sans-serif}
+main{max-width:44rem;margin:0 auto;padding:1.25rem 1rem 6rem}
+h1{font-size:1.25rem;margin:0 0 .75rem}
+h2{font-size:1.375rem;line-height:1.25;margin:0 0 .75rem}
+.module{background:#14532f;padding:clamp(.6rem,3vw,1.4rem);border-radius:3px;margin:0}
+.module div{background:#10141a;padding:clamp(.4rem,2vw,.9rem)}
+canvas{display:block;width:100%;height:auto}
+#live{margin:.6rem 0 0;color:var(--soft);min-height:1.5em}
+section{margin-top:2.25rem;border-top:2px solid var(--ink);padding-top:1rem}
+fieldset{border:0;margin:0 0 1.25rem;padding:0;min-width:0}
+legend,.lab{font-weight:600;padding:0;margin-bottom:.35rem;display:block}
+.opts{display:flex;flex-wrap:wrap;gap:.5rem}
+.opts label{position:relative;display:block;border:1px solid var(--line);background:var(--panel);padding:.5rem .8rem;border-radius:3px;cursor:pointer}
+.opts input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opts label:has(:checked){background:var(--key);color:var(--on-key);border-color:var(--key)}
+.opts label:has(:focus-visible){outline:3px solid var(--key);outline-offset:2px}
+.opts small{display:block;opacity:.85;font-size:.875rem}
+.note{color:var(--soft);margin:.5rem 0 0}
+select,input[type=time],button{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:.45rem .6rem;min-height:2.6rem}
+select{width:100%}
+button{cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--key);outline-offset:2px}
+.place{display:grid;gap:1rem;grid-template-columns:1fr 1fr;margin:1rem 0}
+.place>.wide{grid-column:1/-1}
+#days{display:grid;grid-template-columns:8.5rem auto 1fr;column-gap:1rem}
+.day,.scale{display:grid;grid-column:1/-1;grid-template-columns:subgrid;row-gap:.2rem}
+.day{align-items:center;padding:.5rem 0;border-bottom:1px solid var(--line)}
+.day>label{display:flex;gap:.6rem;align-items:center;min-height:2.6rem;cursor:pointer}
+.tick{display:flex;gap:.6rem;align-items:flex-start;padding:.5rem 0;cursor:pointer}
+.tick small{display:block;color:var(--soft);font-size:.9rem}
+.tick input{flex:none;margin-top:.15rem!important}
+input[type=checkbox]{width:1.25rem;height:1.25rem;accent-color:var(--key);margin:0}
+.hours{display:flex;gap:.4rem;align-items:center}
+.hours.off{visibility:hidden}
+.track{position:relative;height:.9rem;background:var(--track);min-width:4rem}
+.track i{position:absolute;top:0;bottom:0;background:var(--key)}
+.next{grid-column:2/-1;color:var(--soft);font-size:.9rem}
+.scale{font-size:.85rem;color:var(--soft)}
+.scale div{grid-column:3;display:flex;justify-content:space-between}
+.copy{margin:.9rem 0 1.5rem}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--panel);border-top:1px solid var(--line)}
+.bar div{max-width:44rem;margin:0 auto;padding:.7rem 1rem;display:flex;gap:1rem;align-items:center;justify-content:space-between}
+#save{background:var(--key);color:var(--on-key);border-color:var(--key);font-weight:600;padding:.45rem 1.4rem;white-space:nowrap}
+#save:disabled{opacity:.45;cursor:default}
+.bad{color:var(--bad);font-weight:600}
+[hidden]{display:none!important}
+@media(max-width:40rem){.place{grid-template-columns:1fr}#days{grid-template-columns:auto 1fr;column-gap:.5rem}.day .track{grid-column:1/-1}.next{grid-column:1/-1}.scale{display:none}.day .hours{justify-self:end}.hours input{padding:.45rem .3rem}.hours input::-webkit-calendar-picker-indicator{display:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>Desk clock</h1>
+<div class="module"><div><canvas id="lcd" width="1130" height="250" role="img" aria-label="Clock display"></canvas></div></div>
+<p id="live">Connecting to the clock…</p>
+
+<form id="form" hidden>
+<section>
+<h2>Time zone</h2>
+<fieldset><legend>How to set it</legend><div class="opts">
+<label><input type="radio" name="tz_mode" value="auto">Detect automatically</label>
+<label><input type="radio" name="tz_mode" value="manual">Choose a country</label>
+</div></fieldset>
+<div class="place" id="place">
+<div><label class="lab" for="country">Country</label><select id="country"></select></div>
+<div id="areaBox"><label class="lab" for="area">Area</label><select id="area"></select></div>
+<div class="wide"><button type="button" id="mine">Use this device's time zone</button><p class="note" id="mineNote" hidden></p></div>
+</div>
+<p class="note" id="zoneNote"></p>
+</section>
+
+<section>
+<h2>Working week</h2>
+<div id="days"></div>
+<button type="button" class="copy" id="copy"></button>
+<fieldset><legend>Before work, the counter shows</legend><div class="opts">
+<label><input type="radio" name="before_work" value="up">Count up to work<small>-01:30 rising to zero</small></label>
+<label><input type="radio" name="before_work" value="left">Time left until work<small>01:30 falling to zero</small></label>
+<label><input type="radio" name="before_work" value="since">Time since you finished<small>14:30 and rising</small></label>
+</div><p class="note">During work it counts down to home time.</p></fieldset>
+<label class="tick"><input type="checkbox" id="flash"><span>Flash the backlight at work time and home time<small>Ten flashes, about 6 seconds</small></span></label>
+</section>
+
+<section>
+<h2>Display</h2>
+<fieldset><legend>Date order</legend><div class="opts">
+<label><input type="radio" name="date_order" value="DMY"><span data-order="DMY"></span></label>
+<label><input type="radio" name="date_order" value="MDY"><span data-order="MDY"></span></label>
+<label><input type="radio" name="date_order" value="YMD"><span data-order="YMD"></span></label>
+</div></fieldset>
+<fieldset><legend>Year</legend><div class="opts">
+<label><input type="radio" name="year_digits" value="4">4 digits</label>
+<label><input type="radio" name="year_digits" value="2">2 digits</label>
+</div></fieldset>
+<fieldset><legend>Clock</legend><div class="opts">
+<label><input type="radio" name="hours" value="24">24-hour<small>17:30</small></label>
+<label><input type="radio" name="hours" value="12">12-hour<small>5:30p</small></label>
+</div></fieldset>
+<fieldset><legend>Show seconds on</legend><div class="opts">
+<label><input type="radio" name="seconds" value="clock">The time</label>
+<label><input type="radio" name="seconds" value="counter">The work counter</label>
+<label><input type="radio" name="seconds" value="none">Neither</label>
+</div><p class="note">The display only has room for one of them at a time.</p></fieldset>
+<fieldset><legend>Network address</legend><label class="tick"><input type="checkbox" id="show_ip"><span>Show the last part of the IP address, top right<small id="ipNote"></small></span></label></fieldset>
+<fieldset><legend>Backlight</legend><div class="opts">
+<label><input type="radio" name="light_auto" value="true">Off overnight</label>
+<label><input type="radio" name="light_auto" value="false">Always on</label>
+</div>
+<div class="hours" id="light" style="margin-top:.75rem"><span>Off from</span><input type="time" id="light_off" aria-label="Backlight off from"><span>to</span><input type="time" id="light_on" aria-label="Backlight on again at"></div>
+</fieldset>
+</section>
+<div class="bar"><div><span id="msg" role="status">No changes to save</span><button id="save" disabled>Save changes</button></div></div>
+</form>
+</main>
+<script>
+"use strict";
+const $=s=>document.querySelector(s),DAYS=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+const FONT={"0":"0E11131519110E","1":"040C040404040E","2":"0E11010204081F","3":"1F02040201110E","4":"02060A121F0202","5":"1F101E0101110E","6":"0608101E11110E","7":"1F010204080808","8":"0E11110E11110E","9":"0E11110F01020C",":":"000C0C000C0C00","/":"00010204081000","-":"0000001F000000","a":"00000E010F110F","p":"00001E111E1010","d":"01010D1311110F","h":"10101619111111","\0":"00040E0E0E1F0004"," ":""};
+let cfg,saved,zones=[],alias={},st;
+
+/* ---- the LCD, drawn dot for dot ---- */
+function drawLCD(lines,lit){
+  const c=$("#lcd").getContext("2d"),P=11.6,D=10.2;
+  c.fillStyle=lit?"#1d3fbf":"#131b3a";c.fillRect(0,0,1130,250);
+  lines.forEach((l,y)=>{for(let x=0;x<16;x++){
+    const ox=13+x*69.6,oy=16+y*114,ch=l[x]||" ",g=FONT[ch];
+    for(let r=0;r<8;r++)for(let k=0;k<5;k++){
+      const on=g&&parseInt(g.substr(r*2,2)||"0",16)>>(4-k)&1;
+      c.fillStyle=on?(lit?"#f4f8ff":"#4c5a8c"):(lit?"#1a38ac":"#111833");
+      c.fillRect(ox+k*P,oy+r*P,D,D);
+    }
+    if(g===undefined){c.fillStyle=lit?"#f4f8ff":"#4c5a8c";c.font="84px monospace";c.fillText(ch,ox+4,oy+76)}
+  }});
+  $("#lcd").setAttribute("aria-label","Clock display: "+lines.join(", ").replace("\0"," work counter "));
+}
+
+/* ---- time zone text ---- */
+const pad=n=>String(n).padStart(2,"0"),hm=m=>pad(m/60|0)+":"+pad(m%60),mins=v=>v?+v.slice(0,2)*60+ +v.slice(3,5):null;
+const city=z=>z.split("/").pop().replace(/_/g," "),row=z=>zones.find(r=>r[3]===(alias[z]||z));
+function utc(o){const a=Math.abs(o)/60;return"UTC"+(o<0?"-":"+")+(a/60|0)+(a%60?":"+pad(a%60):"")}
+function zoneNote(){
+  if(!st)return;
+  const r=row(st.zone),auto=cfg.tz_mode==="auto";let t="";
+  if(!auto&&cfg.zone!==st.zone)t="Save to switch the clock to "+city(cfg.zone)+" time.";
+  else if(auto&&saved.tz_mode!=="auto")t="Save, and the clock will work out where it is from its internet connection.";
+  else{
+    if(auto)t=st.detecting?"Detecting… ":st.detected?"Detected from the clock's internet connection. ":"Could not detect the time zone, so the clock is using the last one it knew and will keep trying. ";
+    t+=city(st.zone)+(r?", "+r[1]:"")+": "+utc(st.offset)+(st.dst?", daylight saving time":"")+". ";
+    if(st.change){
+      const d=new Date(st.change*1000),n=Math.abs(st.change_by)/60;
+      t+="Clocks go "+(st.change_by>0?"forward ":"back ")+(n%60?n+" minutes":n/60+(n===60?" hour":" hours"))+" on "+d.toLocaleDateString(undefined,{timeZone:"UTC",weekday:"long",day:"numeric",month:"long",year:"numeric"})+" at "+hm(d.getUTCHours()*60+d.getUTCMinutes())+", automatically.";
+    }else if(st.synced!==null)t+="No clock changes are due here.";
+  }
+  $("#zoneNote").textContent=t;
+}
+
+/* ---- form ---- */
+function fillAreas(cc){
+  const l=zones.filter(r=>r[0]===cc);
+  $("#area").replaceChildren(...l.map(r=>new Option(city(r[3])+(r[2]?": "+r[2]:""),r[3])));
+  $("#areaBox").hidden=l.length<2;
+}
+function showZone(){
+  const r=row(cfg.zone);if(!r)return;
+  $("#country").value=r[0];fillAreas(r[0]);$("#area").value=r[3];
+}
+function buildDays(){
+  $("#days").replaceChildren(...DAYS.map((n,i)=>{
+    const d=document.createElement("div");d.className="day";
+    d.innerHTML=`<label><input type="checkbox">${n}</label><div class="hours"><input type="time" required aria-label="${n} start"><span>to</span><input type="time" required aria-label="${n} finish"></div><div class="track" aria-hidden="true"></div><div class="next" hidden>Finishes the next day</div>`;
+    const[c,a,b]=d.querySelectorAll("input");
+    c.onchange=()=>{cfg.days[i].on=c.checked;changed()};
+    a.onchange=()=>{if(a.value)cfg.days[i].start=mins(a.value);changed()};
+    b.onchange=()=>{if(b.value)cfg.days[i].end=mins(b.value);changed()};
+    return d}));
+  $("#days").insertAdjacentHTML("beforeend",'<div class="scale" aria-hidden="true"><div><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div></div>');
+}
+function paint(){
+  for(const k of["tz_mode","before_work","date_order","year_digits","hours","seconds","light_auto"])
+    document.getElementsByName(k).forEach(r=>r.checked=r.value===String(cfg[k]));
+  for(const k of["flash","show_ip"])$("#"+k).checked=cfg[k];
+  $("#place").hidden=cfg.tz_mode==="auto";
+  $("#light").hidden=!cfg.light_auto;
+  $("#light_off").value=hm(cfg.light_off);$("#light_on").value=hm(cfg.light_on);
+  const y=cfg.year_digits===4?"YYYY":"YY";
+  document.querySelectorAll("[data-order]").forEach(e=>e.textContent=e.dataset.order.split("").map(c=>({D:"DD",M:"MM",Y:y})[c]).join("/"));
+  document.querySelectorAll(".day").forEach((e,i)=>{
+    const d=cfg.days[i],p=cfg.days[(i+6)%7],[c,a,b]=e.querySelectorAll("input"),over=x=>x.on&&x.end<x.start;
+    c.checked=d.on;a.value=hm(d.start);b.value=hm(d.end);a.disabled=b.disabled=!d.on;
+    e.querySelector(".hours").classList.toggle("off",!d.on);
+    e.querySelector(".next").hidden=!over(d);
+    const seg=(s,t)=>`<i style="left:${s/14.4}%;width:${(t-s)/14.4}%"></i>`;
+    e.querySelector(".track").innerHTML=(d.on?seg(d.start,over(d)?1440:Math.max(d.start,d.end)):"")+(over(p)?seg(0,p.end):"");
+  });
+  const f=cfg.days.findIndex(d=>d.on),b=$("#copy");
+  b.hidden=cfg.days.filter(d=>d.on).length<2;
+  if(f>=0)b.textContent=`Copy ${DAYS[f]}'s hours to every working day`;
+  zoneNote();
+}
+function changed(){
+  paint();
+  const dirty=JSON.stringify(cfg)!==JSON.stringify(saved),same=cfg.days.findIndex(d=>d.on&&d.start===d.end);
+  $("#save").disabled=!dirty||same>=0;
+  say(same>=0?DAYS[same]+" starts and finishes at the same time. Change one of them.":dirty?"Not saved yet":"No changes to save",same>=0);
+}
+function say(t,bad){$("#msg").textContent=t;$("#msg").className=bad?"bad":""}
+
+$("#form").addEventListener("change",e=>{
+  const n=e.target.name,v=e.target.value;if(!n)return;
+  cfg[n]=n==="light_auto"?v==="true":n==="hours"||n==="year_digits"?+v:v;
+  if(n==="tz_mode"&&v==="manual"&&st){cfg.zone=st.zone;showZone()}
+  changed();
+});
+for(const k of["flash","show_ip"])$("#"+k).onchange=e=>{cfg[k]=e.target.checked;changed()};
+for(const k of["light_off","light_on"])$("#"+k).onchange=e=>{if(e.target.value)cfg[k]=mins(e.target.value);changed()};
+$("#country").onchange=e=>{fillAreas(e.target.value);cfg.zone=$("#area").value;$("#mineNote").hidden=true;changed()};
+$("#area").onchange=e=>{cfg.zone=e.target.value;$("#mineNote").hidden=true;changed()};
+$("#copy").onclick=()=>{const f=cfg.days.find(d=>d.on);cfg.days.forEach(d=>{if(d.on){d.start=f.start;d.end=f.end}});changed()};
+$("#mine").onclick=()=>{
+  const z=Intl.DateTimeFormat().resolvedOptions().timeZone,r=row(z),n=$("#mineNote");
+  n.hidden=false;
+  if(r){cfg.zone=r[3];showZone();changed();n.textContent="This device is set to "+city(r[3])+", "+r[1]+"."}
+  else n.textContent="This device's time zone ("+z+") is not tied to a country. Choose one from the list.";
+};
+$("#form").onsubmit=async e=>{
+  e.preventDefault();$("#save").disabled=true;say("Saving…");
+  try{
+    const body={...cfg};if(cfg.tz_mode==="auto")delete body.zone;
+    const r=await fetch("/api/settings",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}),j=await r.json();
+    if(!r.ok)throw Error(j.error);
+    const now=JSON.stringify(j);saved=j;cfg=JSON.parse(now);
+    await status();showZone();paint();say("Saved");
+  }catch(x){$("#save").disabled=false;say(x instanceof TypeError?"Could not reach the clock. Check it is on, then save again.":"Not saved: "+x.message,true)}
+};
+
+/* ---- talking to the clock ---- */
+async function get(u){const r=await fetch(u,{cache:"no-store",signal:AbortSignal.timeout(8000)});if(!r.ok)throw Error(r.status);return r}
+async function status(){
+  st=await(await get("/api/status")).json();
+  drawLCD(st.lines,st.lit);
+  $("#ipNote").textContent=st.ip?st.ip+" shows as "+st.ip.split(".").pop():"";
+  $("#live").textContent=st.synced===null?"The clock is still setting its time.":"What your clock is showing now"+(st.lit?".":". The backlight is off for the night.");
+  $("#live").className="";
+}
+async function poll(){
+  if(!document.hidden)try{await status();if(cfg)zoneNote()}catch(e){$("#live").textContent="Lost contact with the clock. Trying again…";$("#live").className="bad"}
+  setTimeout(poll,1000);
+}
+async function begin(){
+  try{
+    const text=await(await get("/zones.txt")).text();
+    zones=[];
+    for(const l of text.trim().split("\n")){const p=l.split("|");if(p[0]==="=")alias[p[1]]=p[2];else zones.push(p)}
+    saved=await(await get("/api/settings")).json();cfg=JSON.parse(JSON.stringify(saved));
+    await status();
+  }catch(e){$("#live").textContent="Could not reach the clock. Trying again…";$("#live").className="bad";return setTimeout(begin,3000)}
+  const seen=new Set;
+  $("#country").replaceChildren(...zones.filter(r=>!seen.has(r[0])&&seen.add(r[0])).map(r=>new Option(r[1],r[0])));
+  buildDays();showZone();paint();$("#form").hidden=false;setTimeout(poll,1000);
+}
+drawLCD(["",""],true);begin();
+</script>
+</body>
+</html>

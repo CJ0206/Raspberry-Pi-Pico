@@ -1,0 +1,518 @@
+AF|Afghanistan||Asia/Kabul|<+0430>-4:30|
+AX|Åland Islands||Europe/Mariehamn|EET-2EEST,M3.5.0/3,M10.5.0/4|
+AL|Albania||Europe/Tirane|CET-1CEST,M3.5.0,M10.5.0/3|
+DZ|Algeria||Africa/Algiers|CET-1|
+AD|Andorra||Europe/Andorra|CET-1CEST,M3.5.0,M10.5.0/3|
+AO|Angola||Africa/Luanda|WAT-1|
+AI|Anguilla||America/Anguilla|AST4|
+AQ|Antarctica|New Zealand time - McMurdo, South Pole|Antarctica/McMurdo|NZST-12NZDT,M9.5.0,M4.1.0/3|
+AQ|Antarctica|Casey|Antarctica/Casey|<+08>-8|
+AQ|Antarctica|Davis|Antarctica/Davis|<+07>-7|
+AQ|Antarctica|Dumont-d'Urville|Antarctica/DumontDUrville|<+10>-10|
+AQ|Antarctica|Mawson|Antarctica/Mawson|<+05>-5|
+AQ|Antarctica|Palmer|Antarctica/Palmer|<-03>3|
+AQ|Antarctica|Rothera|Antarctica/Rothera|<-03>3|
+AQ|Antarctica|Syowa|Antarctica/Syowa|<+03>-3|
+AQ|Antarctica|Troll|Antarctica/Troll|<+00>0<+02>-2,M3.5.0/1,M10.5.0/3|
+AQ|Antarctica|Vostok|Antarctica/Vostok|<+05>-5|
+AG|Antigua & Barbuda||America/Antigua|AST4|
+AR|Argentina|Buenos Aires (BA, CF)|America/Argentina/Buenos_Aires|<-03>3|
+AR|Argentina|Argentina (most areas: CB, CC, CN, ER, FM, MN, SE, SF)|America/Argentina/Cordoba|<-03>3|
+AR|Argentina|Salta (SA, LP, NQ, RN)|America/Argentina/Salta|<-03>3|
+AR|Argentina|Jujuy (JY)|America/Argentina/Jujuy|<-03>3|
+AR|Argentina|Tucuman (TM)|America/Argentina/Tucuman|<-03>3|
+AR|Argentina|Catamarca (CT), Chubut (CH)|America/Argentina/Catamarca|<-03>3|
+AR|Argentina|La Rioja (LR)|America/Argentina/La_Rioja|<-03>3|
+AR|Argentina|San Juan (SJ)|America/Argentina/San_Juan|<-03>3|
+AR|Argentina|Mendoza (MZ)|America/Argentina/Mendoza|<-03>3|
+AR|Argentina|San Luis (SL)|America/Argentina/San_Luis|<-03>3|
+AR|Argentina|Santa Cruz (SC)|America/Argentina/Rio_Gallegos|<-03>3|
+AR|Argentina|Tierra del Fuego (TF)|America/Argentina/Ushuaia|<-03>3|
+AM|Armenia||Asia/Yerevan|<+04>-4|
+AW|Aruba||America/Aruba|AST4|
+AU|Australia|Lord Howe Island|Australia/Lord_Howe|<+1030>-10:30<+11>-11,M10.1.0,M4.1.0|
+AU|Australia|Macquarie Island|Antarctica/Macquarie|AEST-10AEDT,M10.1.0,M4.1.0/3|
+AU|Australia|Tasmania|Australia/Hobart|AEST-10AEDT,M10.1.0,M4.1.0/3|
+AU|Australia|Victoria|Australia/Melbourne|AEST-10AEDT,M10.1.0,M4.1.0/3|
+AU|Australia|New South Wales (most areas)|Australia/Sydney|AEST-10AEDT,M10.1.0,M4.1.0/3|
+AU|Australia|New South Wales (Yancowinna)|Australia/Broken_Hill|ACST-9:30ACDT,M10.1.0,M4.1.0/3|
+AU|Australia|Queensland (most areas)|Australia/Brisbane|AEST-10|
+AU|Australia|Queensland (Whitsunday Islands)|Australia/Lindeman|AEST-10|
+AU|Australia|South Australia|Australia/Adelaide|ACST-9:30ACDT,M10.1.0,M4.1.0/3|
+AU|Australia|Northern Territory|Australia/Darwin|ACST-9:30|
+AU|Australia|Western Australia (most areas)|Australia/Perth|AWST-8|
+AU|Australia|Western Australia (Eucla)|Australia/Eucla|<+0845>-8:45|
+AT|Austria||Europe/Vienna|CET-1CEST,M3.5.0,M10.5.0/3|
+AZ|Azerbaijan||Asia/Baku|<+04>-4|
+BS|Bahamas||America/Nassau|EST5EDT,M3.2.0,M11.1.0|
+BH|Bahrain||Asia/Bahrain|<+03>-3|
+BD|Bangladesh||Asia/Dhaka|<+06>-6|
+BB|Barbados||America/Barbados|AST4|
+BY|Belarus||Europe/Minsk|<+03>-3|
+BE|Belgium||Europe/Brussels|CET-1CEST,M3.5.0,M10.5.0/3|
+BZ|Belize||America/Belize|CST6|
+BJ|Benin||Africa/Porto-Novo|WAT-1|
+BM|Bermuda||Atlantic/Bermuda|AST4ADT,M3.2.0,M11.1.0|
+BT|Bhutan||Asia/Thimphu|<+06>-6|
+BO|Bolivia||America/La_Paz|<-04>4|
+BA|Bosnia & Herzegovina||Europe/Sarajevo|CET-1CEST,M3.5.0,M10.5.0/3|
+BW|Botswana||Africa/Gaborone|CAT-2|
+BR|Brazil|Atlantic islands|America/Noronha|<-02>2|
+BR|Brazil|Para (east), Amapa|America/Belem|<-03>3|
+BR|Brazil|Brazil (northeast: MA, PI, CE, RN, PB)|America/Fortaleza|<-03>3|
+BR|Brazil|Pernambuco|America/Recife|<-03>3|
+BR|Brazil|Tocantins|America/Araguaina|<-03>3|
+BR|Brazil|Alagoas, Sergipe|America/Maceio|<-03>3|
+BR|Brazil|Bahia|America/Bahia|<-03>3|
+BR|Brazil|Brazil (southeast: GO, DF, MG, ES, RJ, SP, PR, SC, RS)|America/Sao_Paulo|<-03>3|
+BR|Brazil|Mato Grosso do Sul|America/Campo_Grande|<-04>4|
+BR|Brazil|Mato Grosso|America/Cuiaba|<-04>4|
+BR|Brazil|Para (west)|America/Santarem|<-03>3|
+BR|Brazil|Rondonia|America/Porto_Velho|<-04>4|
+BR|Brazil|Roraima|America/Boa_Vista|<-04>4|
+BR|Brazil|Amazonas (east)|America/Manaus|<-04>4|
+BR|Brazil|Amazonas (west)|America/Eirunepe|<-05>5|
+BR|Brazil|Acre|America/Rio_Branco|<-05>5|
+IO|British Indian Ocean Territory||Indian/Chagos|<+06>-6|
+BN|Brunei||Asia/Brunei|<+08>-8|
+BG|Bulgaria||Europe/Sofia|EET-2EEST,M3.5.0/3,M10.5.0/4|
+BF|Burkina Faso||Africa/Ouagadougou|GMT0|
+BI|Burundi||Africa/Bujumbura|CAT-2|
+KH|Cambodia||Asia/Phnom_Penh|<+07>-7|
+CM|Cameroon||Africa/Douala|WAT-1|
+CA|Canada|Newfoundland, Labrador (SE)|America/St_Johns|NST3:30NDT,M3.2.0,M11.1.0|
+CA|Canada|Atlantic - NS (most areas), PE|America/Halifax|AST4ADT,M3.2.0,M11.1.0|
+CA|Canada|Atlantic - NS (Cape Breton)|America/Glace_Bay|AST4ADT,M3.2.0,M11.1.0|
+CA|Canada|Atlantic - New Brunswick|America/Moncton|AST4ADT,M3.2.0,M11.1.0|
+CA|Canada|Atlantic - Labrador (most areas)|America/Goose_Bay|AST4ADT,M3.2.0,M11.1.0|
+CA|Canada|AST - QC (Lower North Shore)|America/Blanc-Sablon|AST4|
+CA|Canada|Eastern - ON & QC (most areas)|America/Toronto|EST5EDT,M3.2.0,M11.1.0|
+CA|Canada|Eastern - NU (most areas)|America/Iqaluit|EST5EDT,M3.2.0,M11.1.0|
+CA|Canada|EST - ON (Atikokan), NU (Coral H)|America/Atikokan|EST5|
+CA|Canada|EST - Manitoba, ON (northwest)|America/Winnipeg|EST5|
+CA|Canada|Central - NU (Resolute)|America/Resolute|CST6CDT,M3.2.0,M11.1.0|
+CA|Canada|Central - NU (central)|America/Rankin_Inlet|CST6CDT,M3.2.0,M11.1.0|
+CA|Canada|CST - SK (most areas)|America/Regina|CST6|
+CA|Canada|CST - SK (midwest)|America/Swift_Current|CST6|
+CA|Canada|CST - AB, BC(E), NT(E), SK(W)|America/Edmonton|CST6|
+CA|Canada|Mountain - NU (west)|America/Cambridge_Bay|MST7MDT,M3.2.0,M11.1.0|
+CA|Canada|CST - NT (west)|America/Inuvik|CST6|
+CA|Canada|MST - BC (most areas)|America/Vancouver|MST7|
+CA|Canada|MST - BC (Creston)|America/Creston|MST7|
+CA|Canada|MST - BC (Dawson Cr, Ft St John)|America/Dawson_Creek|MST7|
+CA|Canada|MST - BC (Ft Nelson)|America/Fort_Nelson|MST7|
+CA|Canada|MST - Yukon (east)|America/Whitehorse|MST7|
+CA|Canada|MST - Yukon (west)|America/Dawson|MST7|
+CV|Cape Verde||Atlantic/Cape_Verde|<-01>1|
+BQ|Caribbean NL||America/Kralendijk|AST4|
+KY|Cayman Islands||America/Cayman|EST5|
+CF|Central African Rep.||Africa/Bangui|WAT-1|
+TD|Chad||Africa/Ndjamena|WAT-1|
+CL|Chile|most of Chile|America/Santiago|<-04>4<-03>,M9.1.6/24,M4.1.6/24|
+CL|Chile|Aysen Region|America/Coyhaique|<-03>3|
+CL|Chile|Magallanes Region|America/Punta_Arenas|<-03>3|
+CL|Chile|Easter Island|Pacific/Easter|<-06>6<-05>,M9.1.6/22,M4.1.6/22|
+CN|China|Beijing Time|Asia/Shanghai|CST-8|
+CN|China|Xinjiang Time|Asia/Urumqi|<+06>-6|
+CX|Christmas Island||Indian/Christmas|<+07>-7|
+CC|Cocos (Keeling) Islands||Indian/Cocos|<+0630>-6:30|
+CO|Colombia||America/Bogota|<-05>5|
+KM|Comoros||Indian/Comoro|EAT-3|
+CD|Congo (Dem. Rep.)|Dem. Rep. of Congo (west)|Africa/Kinshasa|WAT-1|
+CD|Congo (Dem. Rep.)|Dem. Rep. of Congo (east)|Africa/Lubumbashi|CAT-2|
+CG|Congo (Rep.)||Africa/Brazzaville|WAT-1|
+CK|Cook Islands||Pacific/Rarotonga|<-10>10|
+CR|Costa Rica||America/Costa_Rica|CST6|
+CI|Côte d’Ivoire||Africa/Abidjan|GMT0|
+HR|Croatia||Europe/Zagreb|CET-1CEST,M3.5.0,M10.5.0/3|
+CU|Cuba||America/Havana|CST5CDT,M3.2.0/0,M11.1.0/1|0,1805000400,-14400
+CW|Curaçao||America/Curacao|AST4|
+CY|Cyprus|most of Cyprus|Asia/Nicosia|EET-2EEST,M3.5.0/3,M10.5.0/4|
+CY|Cyprus|Northern Cyprus|Asia/Famagusta|EET-2EEST,M3.5.0/3,M10.5.0/4|
+CZ|Czech Republic||Europe/Prague|CET-1CEST,M3.5.0,M10.5.0/3|
+DK|Denmark||Europe/Copenhagen|CET-1CEST,M3.5.0,M10.5.0/3|
+DJ|Djibouti||Africa/Djibouti|EAT-3|
+DM|Dominica||America/Dominica|AST4|
+DO|Dominican Republic||America/Santo_Domingo|AST4|
+TL|East Timor||Asia/Dili|<+09>-9|
+EC|Ecuador|Ecuador (mainland)|America/Guayaquil|<-05>5|
+EC|Ecuador|Galapagos Islands|Pacific/Galapagos|<-06>6|
+EG|Egypt||Africa/Cairo|EET-2EEST,M4.5.5/0,M10.5.4/24|
+SV|El Salvador||America/El_Salvador|CST6|
+GQ|Equatorial Guinea||Africa/Malabo|WAT-1|
+ER|Eritrea||Africa/Asmara|EAT-3|
+EE|Estonia||Europe/Tallinn|EET-2EEST,M3.5.0/3,M10.5.0/4|
+SZ|Eswatini (Swaziland)||Africa/Mbabane|SAST-2|
+ET|Ethiopia||Africa/Addis_Ababa|EAT-3|
+FK|Falkland Islands||Atlantic/Stanley|<-03>3|
+FO|Faroe Islands||Atlantic/Faroe|WET0WEST,M3.5.0/1,M10.5.0|
+FJ|Fiji||Pacific/Fiji|<+12>-12|
+FI|Finland||Europe/Helsinki|EET-2EEST,M3.5.0/3,M10.5.0/4|
+FR|France||Europe/Paris|CET-1CEST,M3.5.0,M10.5.0/3|
+GF|French Guiana||America/Cayenne|<-03>3|
+PF|French Polynesia|Society Islands|Pacific/Tahiti|<-10>10|
+PF|French Polynesia|Marquesas Islands|Pacific/Marquesas|<-0930>9:30|
+PF|French Polynesia|Gambier Islands|Pacific/Gambier|<-09>9|
+TF|French S. Terr.||Indian/Kerguelen|<+05>-5|
+GA|Gabon||Africa/Libreville|WAT-1|
+GM|Gambia||Africa/Banjul|GMT0|
+GE|Georgia||Asia/Tbilisi|<+04>-4|
+DE|Germany|most of Germany|Europe/Berlin|CET-1CEST,M3.5.0,M10.5.0/3|
+DE|Germany|Busingen|Europe/Busingen|CET-1CEST,M3.5.0,M10.5.0/3|
+GH|Ghana||Africa/Accra|GMT0|
+GI|Gibraltar||Europe/Gibraltar|CET-1CEST,M3.5.0,M10.5.0/3|
+GR|Greece||Europe/Athens|EET-2EEST,M3.5.0/3,M10.5.0/4|
+GL|Greenland|most of Greenland|America/Nuuk|<-02>2<-01>,M3.5.0/-1,M10.5.0/0|
+GL|Greenland|National Park (east coast)|America/Danmarkshavn|GMT0|
+GL|Greenland|Scoresbysund/Ittoqqortoormiit|America/Scoresbysund|<-02>2<-01>,M3.5.0/-1,M10.5.0/0|
+GL|Greenland|Thule/Pituffik|America/Thule|AST4ADT,M3.2.0,M11.1.0|
+GD|Grenada||America/Grenada|AST4|
+GP|Guadeloupe||America/Guadeloupe|AST4|
+GU|Guam||Pacific/Guam|ChST-10|
+GT|Guatemala||America/Guatemala|CST6|
+GG|Guernsey||Europe/Guernsey|GMT0BST,M3.5.0/1,M10.5.0|
+GN|Guinea||Africa/Conakry|GMT0|
+GW|Guinea-Bissau||Africa/Bissau|GMT0|
+GY|Guyana||America/Guyana|<-04>4|
+HT|Haiti||America/Port-au-Prince|EST5EDT,M3.2.0,M11.1.0|
+HN|Honduras||America/Tegucigalpa|CST6|
+HK|Hong Kong||Asia/Hong_Kong|HKT-8|
+HU|Hungary||Europe/Budapest|CET-1CEST,M3.5.0,M10.5.0/3|
+IS|Iceland||Atlantic/Reykjavik|GMT0|
+IN|India||Asia/Kolkata|IST-5:30|
+ID|Indonesia|Java, Sumatra|Asia/Jakarta|WIB-7|
+ID|Indonesia|Borneo (west, central)|Asia/Pontianak|WIB-7|
+ID|Indonesia|Borneo (east, south), Sulawesi/Celebes, Bali, Nusa Tengarra, Timor (west)|Asia/Makassar|WITA-8|
+ID|Indonesia|New Guinea (West Papua / Irian Jaya), Malukus/Moluccas|Asia/Jayapura|WIT-9|
+IR|Iran||Asia/Tehran|<+0330>-3:30|
+IQ|Iraq||Asia/Baghdad|<+03>-3|
+IE|Ireland||Europe/Dublin|IST-1GMT0,M10.5.0,M3.5.0/1|
+IM|Isle of Man||Europe/Isle_of_Man|GMT0BST,M3.5.0/1,M10.5.0|
+IL|Israel||Asia/Jerusalem|IST-2IDT,M3.4.4/26,M10.5.0|
+IT|Italy||Europe/Rome|CET-1CEST,M3.5.0,M10.5.0/3|
+JM|Jamaica||America/Jamaica|EST5|
+JP|Japan||Asia/Tokyo|JST-9|
+JE|Jersey||Europe/Jersey|GMT0BST,M3.5.0/1,M10.5.0|
+JO|Jordan||Asia/Amman|<+03>-3|
+KZ|Kazakhstan|most of Kazakhstan|Asia/Almaty|<+05>-5|
+KZ|Kazakhstan|Qyzylorda/Kyzylorda/Kzyl-Orda|Asia/Qyzylorda|<+05>-5|
+KZ|Kazakhstan|Qostanay/Kostanay/Kustanay|Asia/Qostanay|<+05>-5|
+KZ|Kazakhstan|Aqtobe/Aktobe|Asia/Aqtobe|<+05>-5|
+KZ|Kazakhstan|Mangghystau/Mankistau|Asia/Aqtau|<+05>-5|
+KZ|Kazakhstan|Atyrau/Atirau/Gur'yev|Asia/Atyrau|<+05>-5|
+KZ|Kazakhstan|West Kazakhstan|Asia/Oral|<+05>-5|
+KE|Kenya||Africa/Nairobi|EAT-3|
+KI|Kiribati|Gilbert Islands|Pacific/Tarawa|<+12>-12|
+KI|Kiribati|Phoenix Islands|Pacific/Kanton|<+13>-13|
+KI|Kiribati|Line Islands|Pacific/Kiritimati|<+14>-14|
+KP|Korea (North)||Asia/Pyongyang|KST-9|
+KR|Korea (South)||Asia/Seoul|KST-9|
+KW|Kuwait||Asia/Kuwait|<+03>-3|
+KG|Kyrgyzstan||Asia/Bishkek|<+06>-6|
+LA|Laos||Asia/Vientiane|<+07>-7|
+LV|Latvia||Europe/Riga|EET-2EEST,M3.5.0/3,M10.5.0/4|
+LB|Lebanon||Asia/Beirut|EET-2EEST,M3.5.0/0,M10.5.0/0|
+LS|Lesotho||Africa/Maseru|SAST-2|
+LR|Liberia||Africa/Monrovia|GMT0|
+LY|Libya||Africa/Tripoli|EET-2|
+LI|Liechtenstein||Europe/Vaduz|CET-1CEST,M3.5.0,M10.5.0/3|
+LT|Lithuania||Europe/Vilnius|EET-2EEST,M3.5.0/3,M10.5.0/4|
+LU|Luxembourg||Europe/Luxembourg|CET-1CEST,M3.5.0,M10.5.0/3|
+MO|Macau||Asia/Macau|CST-8|
+MG|Madagascar||Indian/Antananarivo|EAT-3|
+MW|Malawi||Africa/Blantyre|CAT-2|
+MY|Malaysia|Malaysia (peninsula)|Asia/Kuala_Lumpur|<+08>-8|
+MY|Malaysia|Sabah, Sarawak|Asia/Kuching|<+08>-8|
+MV|Maldives||Indian/Maldives|<+05>-5|
+ML|Mali||Africa/Bamako|GMT0|
+MT|Malta||Europe/Malta|CET-1CEST,M3.5.0,M10.5.0/3|
+MH|Marshall Islands|most of Marshall Islands|Pacific/Majuro|<+12>-12|
+MH|Marshall Islands|Kwajalein|Pacific/Kwajalein|<+12>-12|
+MQ|Martinique||America/Martinique|AST4|
+MR|Mauritania||Africa/Nouakchott|GMT0|
+MU|Mauritius||Indian/Mauritius|<+04>-4|
+YT|Mayotte||Indian/Mayotte|EAT-3|
+MX|Mexico|Central Mexico|America/Mexico_City|CST6|
+MX|Mexico|Quintana Roo|America/Cancun|EST5|
+MX|Mexico|Campeche, Yucatan|America/Merida|CST6|
+MX|Mexico|Durango; Coahuila, Nuevo Leon, Tamaulipas (most areas)|America/Monterrey|CST6|
+MX|Mexico|Coahuila, Nuevo Leon, Tamaulipas (US border)|America/Matamoros|CST6CDT,M3.2.0,M11.1.0|
+MX|Mexico|Chihuahua (most areas)|America/Chihuahua|CST6|
+MX|Mexico|Chihuahua (US border - west)|America/Ciudad_Juarez|MST7MDT,M3.2.0,M11.1.0|
+MX|Mexico|Chihuahua (US border - east)|America/Ojinaga|CST6CDT,M3.2.0,M11.1.0|
+MX|Mexico|Baja California Sur, Nayarit (most areas), Sinaloa|America/Mazatlan|MST7|
+MX|Mexico|Bahia de Banderas|America/Bahia_Banderas|CST6|
+MX|Mexico|Sonora|America/Hermosillo|MST7|
+MX|Mexico|Baja California|America/Tijuana|PST8PDT,M3.2.0,M11.1.0|
+FM|Micronesia|Chuuk/Truk, Yap|Pacific/Chuuk|<+10>-10|
+FM|Micronesia|Pohnpei/Ponape|Pacific/Pohnpei|<+11>-11|
+FM|Micronesia|Kosrae|Pacific/Kosrae|<+11>-11|
+MD|Moldova||Europe/Chisinau|EET-2EEST,M3.5.0/3,M10.5.0/4|
+MC|Monaco||Europe/Monaco|CET-1CEST,M3.5.0,M10.5.0/3|
+MN|Mongolia|most of Mongolia|Asia/Ulaanbaatar|<+08>-8|
+MN|Mongolia|Bayan-Olgii, Hovd, Uvs|Asia/Hovd|<+07>-7|
+ME|Montenegro||Europe/Podgorica|CET-1CEST,M3.5.0,M10.5.0/3|
+MS|Montserrat||America/Montserrat|AST4|
+MA|Morocco||Africa/Casablanca|<+00>0|
+MZ|Mozambique||Africa/Maputo|CAT-2|
+MM|Myanmar (Burma)||Asia/Yangon|<+0630>-6:30|
+NA|Namibia||Africa/Windhoek|CAT-2|
+NR|Nauru||Pacific/Nauru|<+12>-12|
+NP|Nepal||Asia/Kathmandu|<+0545>-5:45|
+NL|Netherlands||Europe/Amsterdam|CET-1CEST,M3.5.0,M10.5.0/3|
+NC|New Caledonia||Pacific/Noumea|<+11>-11|
+NZ|New Zealand|most of New Zealand|Pacific/Auckland|NZST-12NZDT,M9.5.0,M4.1.0/3|
+NZ|New Zealand|Chatham Islands|Pacific/Chatham|<+1245>-12:45<+1345>,M9.5.0/2:45,M4.1.0/3:45|
+NI|Nicaragua||America/Managua|CST6|
+NE|Niger||Africa/Niamey|WAT-1|
+NG|Nigeria||Africa/Lagos|WAT-1|
+NU|Niue||Pacific/Niue|<-11>11|
+NF|Norfolk Island||Pacific/Norfolk|<+11>-11<+12>,M10.1.0,M4.1.0/3|
+MK|North Macedonia||Europe/Skopje|CET-1CEST,M3.5.0,M10.5.0/3|
+MP|Northern Mariana Islands||Pacific/Saipan|ChST-10|
+NO|Norway||Europe/Oslo|CET-1CEST,M3.5.0,M10.5.0/3|
+OM|Oman||Asia/Muscat|<+04>-4|
+PK|Pakistan||Asia/Karachi|PKT-5|
+PW|Palau||Pacific/Palau|<+09>-9|
+PS|Palestine|Gaza Strip|Asia/Gaza|EET-2EEST,M3.4.4/50,M10.4.4/50|2107897200,2108502000,7200 2138742000,2139951600,7200
+PS|Palestine|West Bank|Asia/Hebron|EET-2EEST,M3.4.4/50,M10.4.4/50|2107897200,2108502000,7200 2138742000,2139951600,7200
+PA|Panama||America/Panama|EST5|
+PG|Papua New Guinea|most of Papua New Guinea|Pacific/Port_Moresby|<+10>-10|
+PG|Papua New Guinea|Bougainville|Pacific/Bougainville|<+11>-11|
+PY|Paraguay||America/Asuncion|<-03>3|
+PE|Peru||America/Lima|<-05>5|
+PH|Philippines||Asia/Manila|PST-8|
+PN|Pitcairn||Pacific/Pitcairn|<-08>8|
+PL|Poland||Europe/Warsaw|CET-1CEST,M3.5.0,M10.5.0/3|
+PT|Portugal|Portugal (mainland)|Europe/Lisbon|WET0WEST,M3.5.0/1,M10.5.0|
+PT|Portugal|Madeira Islands|Atlantic/Madeira|WET0WEST,M3.5.0/1,M10.5.0|
+PT|Portugal|Azores|Atlantic/Azores|<-01>1<+00>,M3.5.0/0,M10.5.0/1|
+PR|Puerto Rico||America/Puerto_Rico|AST4|
+QA|Qatar||Asia/Qatar|<+03>-3|
+RE|Réunion||Indian/Reunion|<+04>-4|
+RO|Romania||Europe/Bucharest|EET-2EEST,M3.5.0/3,M10.5.0/4|
+RU|Russia|MSK-01 - Kaliningrad|Europe/Kaliningrad|EET-2|
+RU|Russia|MSK+00 - Moscow area|Europe/Moscow|MSK-3|
+RU|Russia|MSK+00 - Kirov|Europe/Kirov|MSK-3|
+RU|Russia|MSK+00 - Volgograd|Europe/Volgograd|MSK-3|
+RU|Russia|MSK+01 - Astrakhan|Europe/Astrakhan|<+04>-4|
+RU|Russia|MSK+01 - Saratov|Europe/Saratov|<+04>-4|
+RU|Russia|MSK+01 - Ulyanovsk|Europe/Ulyanovsk|<+04>-4|
+RU|Russia|MSK+01 - Samara, Udmurtia|Europe/Samara|<+04>-4|
+RU|Russia|MSK+02 - Urals|Asia/Yekaterinburg|<+05>-5|
+RU|Russia|MSK+03 - Omsk|Asia/Omsk|<+06>-6|
+RU|Russia|MSK+04 - Novosibirsk|Asia/Novosibirsk|<+07>-7|
+RU|Russia|MSK+04 - Altai|Asia/Barnaul|<+07>-7|
+RU|Russia|MSK+04 - Tomsk|Asia/Tomsk|<+07>-7|
+RU|Russia|MSK+04 - Kemerovo|Asia/Novokuznetsk|<+07>-7|
+RU|Russia|MSK+04 - Krasnoyarsk area|Asia/Krasnoyarsk|<+07>-7|
+RU|Russia|MSK+05 - Irkutsk, Buryatia|Asia/Irkutsk|<+08>-8|
+RU|Russia|MSK+06 - Zabaykalsky|Asia/Chita|<+09>-9|
+RU|Russia|MSK+06 - Lena River|Asia/Yakutsk|<+09>-9|
+RU|Russia|MSK+06 - Tomponsky, Ust-Maysky|Asia/Khandyga|<+09>-9|
+RU|Russia|MSK+07 - Amur River|Asia/Vladivostok|<+10>-10|
+RU|Russia|MSK+07 - Oymyakonsky|Asia/Ust-Nera|<+10>-10|
+RU|Russia|MSK+08 - Magadan|Asia/Magadan|<+11>-11|
+RU|Russia|MSK+08 - Sakhalin Island|Asia/Sakhalin|<+11>-11|
+RU|Russia|MSK+08 - Sakha (E), N Kuril Is|Asia/Srednekolymsk|<+11>-11|
+RU|Russia|MSK+09 - Kamchatka|Asia/Kamchatka|<+12>-12|
+RU|Russia|MSK+09 - Bering Sea|Asia/Anadyr|<+12>-12|
+RW|Rwanda||Africa/Kigali|CAT-2|
+AS|Samoa (American)||Pacific/Pago_Pago|SST11|
+WS|Samoa (western)||Pacific/Apia|<+13>-13|
+SM|San Marino||Europe/San_Marino|CET-1CEST,M3.5.0,M10.5.0/3|
+ST|Sao Tome & Principe||Africa/Sao_Tome|GMT0|
+SA|Saudi Arabia||Asia/Riyadh|<+03>-3|
+SN|Senegal||Africa/Dakar|GMT0|
+RS|Serbia||Europe/Belgrade|CET-1CEST,M3.5.0,M10.5.0/3|
+SC|Seychelles||Indian/Mahe|<+04>-4|
+SL|Sierra Leone||Africa/Freetown|GMT0|
+SG|Singapore||Asia/Singapore|<+08>-8|
+SK|Slovakia||Europe/Bratislava|CET-1CEST,M3.5.0,M10.5.0/3|
+SI|Slovenia||Europe/Ljubljana|CET-1CEST,M3.5.0,M10.5.0/3|
+SB|Solomon Islands||Pacific/Guadalcanal|<+11>-11|
+SO|Somalia||Africa/Mogadishu|EAT-3|
+ZA|South Africa||Africa/Johannesburg|SAST-2|
+GS|South Georgia & the South Sandwich Islands||Atlantic/South_Georgia|<-02>2|
+SS|South Sudan||Africa/Juba|CAT-2|
+ES|Spain|Spain (mainland)|Europe/Madrid|CET-1CEST,M3.5.0,M10.5.0/3|
+ES|Spain|Ceuta, Melilla|Africa/Ceuta|CET-1CEST,M3.5.0,M10.5.0/3|
+ES|Spain|Canary Islands|Atlantic/Canary|WET0WEST,M3.5.0/1,M10.5.0|
+LK|Sri Lanka||Asia/Colombo|<+0530>-5:30|
+BL|St Barthelemy||America/St_Barthelemy|AST4|
+SH|St Helena||Atlantic/St_Helena|GMT0|
+KN|St Kitts & Nevis||America/St_Kitts|AST4|
+LC|St Lucia||America/St_Lucia|AST4|
+SX|St Maarten (Dutch)||America/Lower_Princes|AST4|
+MF|St Martin (French)||America/Marigot|AST4|
+PM|St Pierre & Miquelon||America/Miquelon|<-03>3<-02>,M3.2.0,M11.1.0|
+VC|St Vincent||America/St_Vincent|AST4|
+SD|Sudan||Africa/Khartoum|CAT-2|
+SR|Suriname||America/Paramaribo|<-03>3|
+SJ|Svalbard & Jan Mayen||Arctic/Longyearbyen|CET-1CEST,M3.5.0,M10.5.0/3|
+SE|Sweden||Europe/Stockholm|CET-1CEST,M3.5.0,M10.5.0/3|
+CH|Switzerland||Europe/Zurich|CET-1CEST,M3.5.0,M10.5.0/3|
+SY|Syria||Asia/Damascus|<+03>-3|
+TW|Taiwan||Asia/Taipei|CST-8|
+TJ|Tajikistan||Asia/Dushanbe|<+05>-5|
+TZ|Tanzania||Africa/Dar_es_Salaam|EAT-3|
+TH|Thailand||Asia/Bangkok|<+07>-7|
+TG|Togo||Africa/Lome|GMT0|
+TK|Tokelau||Pacific/Fakaofo|<+13>-13|
+TO|Tonga||Pacific/Tongatapu|<+13>-13|
+TT|Trinidad & Tobago||America/Port_of_Spain|AST4|
+TN|Tunisia||Africa/Tunis|CET-1|
+TR|Turkey||Europe/Istanbul|<+03>-3|
+TM|Turkmenistan||Asia/Ashgabat|<+05>-5|
+TC|Turks & Caicos Is||America/Grand_Turk|EST5EDT,M3.2.0,M11.1.0|
+TV|Tuvalu||Pacific/Funafuti|<+12>-12|
+UG|Uganda||Africa/Kampala|EAT-3|
+UA|Ukraine|Crimea|Europe/Simferopol|MSK-3|
+UA|Ukraine|most of Ukraine|Europe/Kyiv|EET-2EEST,M3.5.0/3,M10.5.0/4|
+AE|United Arab Emirates||Asia/Dubai|<+04>-4|
+GB|United Kingdom||Europe/London|GMT0BST,M3.5.0/1,M10.5.0|
+US|United States|Eastern (most areas)|America/New_York|EST5EDT,M3.2.0,M11.1.0|
+US|United States|Eastern - MI (most areas)|America/Detroit|EST5EDT,M3.2.0,M11.1.0|
+US|United States|Eastern - KY (Louisville area)|America/Kentucky/Louisville|EST5EDT,M3.2.0,M11.1.0|
+US|United States|Eastern - KY (Wayne)|America/Kentucky/Monticello|EST5EDT,M3.2.0,M11.1.0|
+US|United States|Eastern - IN (most areas)|America/Indiana/Indianapolis|EST5EDT,M3.2.0,M11.1.0|
+US|United States|Eastern - IN (Da, Du, K, Mn)|America/Indiana/Vincennes|EST5EDT,M3.2.0,M11.1.0|
+US|United States|Eastern - IN (Pulaski)|America/Indiana/Winamac|EST5EDT,M3.2.0,M11.1.0|
+US|United States|Eastern - IN (Crawford)|America/Indiana/Marengo|EST5EDT,M3.2.0,M11.1.0|
+US|United States|Eastern - IN (Pike)|America/Indiana/Petersburg|EST5EDT,M3.2.0,M11.1.0|
+US|United States|Eastern - IN (Switzerland)|America/Indiana/Vevay|EST5EDT,M3.2.0,M11.1.0|
+US|United States|Central (most areas)|America/Chicago|CST6CDT,M3.2.0,M11.1.0|
+US|United States|Central - IN (Perry)|America/Indiana/Tell_City|CST6CDT,M3.2.0,M11.1.0|
+US|United States|Central - IN (Starke)|America/Indiana/Knox|CST6CDT,M3.2.0,M11.1.0|
+US|United States|Central - MI (Wisconsin border)|America/Menominee|CST6CDT,M3.2.0,M11.1.0|
+US|United States|Central - ND (Oliver)|America/North_Dakota/Center|CST6CDT,M3.2.0,M11.1.0|
+US|United States|Central - ND (Morton rural)|America/North_Dakota/New_Salem|CST6CDT,M3.2.0,M11.1.0|
+US|United States|Central - ND (Mercer)|America/North_Dakota/Beulah|CST6CDT,M3.2.0,M11.1.0|
+US|United States|Mountain (most areas)|America/Denver|MST7MDT,M3.2.0,M11.1.0|
+US|United States|Mountain - ID (south), OR (east)|America/Boise|MST7MDT,M3.2.0,M11.1.0|
+US|United States|MST - AZ (except Navajo)|America/Phoenix|MST7|
+US|United States|Pacific|America/Los_Angeles|PST8PDT,M3.2.0,M11.1.0|
+US|United States|Alaska (most areas)|America/Anchorage|AKST9AKDT,M3.2.0,M11.1.0|
+US|United States|Alaska - Juneau area|America/Juneau|AKST9AKDT,M3.2.0,M11.1.0|
+US|United States|Alaska - Sitka area|America/Sitka|AKST9AKDT,M3.2.0,M11.1.0|
+US|United States|Alaska - Annette Island|America/Metlakatla|AKST9AKDT,M3.2.0,M11.1.0|
+US|United States|Alaska - Yakutat|America/Yakutat|AKST9AKDT,M3.2.0,M11.1.0|
+US|United States|Alaska (west)|America/Nome|AKST9AKDT,M3.2.0,M11.1.0|
+US|United States|Alaska - western Aleutians|America/Adak|HST10HDT,M3.2.0,M11.1.0|
+US|United States|Hawaii|Pacific/Honolulu|HST10|
+UY|Uruguay||America/Montevideo|<-03>3|
+UM|US minor outlying islands|Midway Islands|Pacific/Midway|SST11|
+UM|US minor outlying islands|Wake Island|Pacific/Wake|<+12>-12|
+UZ|Uzbekistan|Uzbekistan (west)|Asia/Samarkand|<+05>-5|
+UZ|Uzbekistan|Uzbekistan (east)|Asia/Tashkent|<+05>-5|
+VU|Vanuatu||Pacific/Efate|<+11>-11|
+VA|Vatican City||Europe/Vatican|CET-1CEST,M3.5.0,M10.5.0/3|
+VE|Venezuela||America/Caracas|<-04>4|
+VN|Vietnam||Asia/Ho_Chi_Minh|<+07>-7|
+VG|Virgin Islands (UK)||America/Tortola|AST4|
+VI|Virgin Islands (US)||America/St_Thomas|AST4|
+WF|Wallis & Futuna||Pacific/Wallis|<+12>-12|
+EH|Western Sahara||Africa/El_Aaiun|<+00>0|
+YE|Yemen||Asia/Aden|<+03>-3|
+ZM|Zambia||Africa/Lusaka|CAT-2|
+ZW|Zimbabwe||Africa/Harare|CAT-2|
+=|Africa/Asmera|Africa/Nairobi
+=|Africa/Timbuktu|Africa/Abidjan
+=|America/Argentina/ComodRivadavia|America/Argentina/Catamarca
+=|America/Atka|America/Adak
+=|America/Buenos_Aires|America/Argentina/Buenos_Aires
+=|America/Catamarca|America/Argentina/Catamarca
+=|America/Coral_Harbour|America/Panama
+=|America/Cordoba|America/Argentina/Cordoba
+=|America/Ensenada|America/Tijuana
+=|America/Fort_Wayne|America/Indiana/Indianapolis
+=|America/Godthab|America/Nuuk
+=|America/Indianapolis|America/Indiana/Indianapolis
+=|America/Jujuy|America/Argentina/Jujuy
+=|America/Knox_IN|America/Indiana/Knox
+=|America/Louisville|America/Kentucky/Louisville
+=|America/Mendoza|America/Argentina/Mendoza
+=|America/Montreal|America/Toronto
+=|America/Nipigon|America/Toronto
+=|America/Pangnirtung|America/Iqaluit
+=|America/Porto_Acre|America/Rio_Branco
+=|America/Rainy_River|America/Winnipeg
+=|America/Rosario|America/Argentina/Cordoba
+=|America/Santa_Isabel|America/Tijuana
+=|America/Shiprock|America/Denver
+=|America/Thunder_Bay|America/Toronto
+=|America/Virgin|America/Puerto_Rico
+=|America/Yellowknife|America/Edmonton
+=|Antarctica/South_Pole|Pacific/Auckland
+=|Asia/Ashkhabad|Asia/Ashgabat
+=|Asia/Calcutta|Asia/Kolkata
+=|Asia/Choibalsan|Asia/Ulaanbaatar
+=|Asia/Chongqing|Asia/Shanghai
+=|Asia/Chungking|Asia/Shanghai
+=|Asia/Dacca|Asia/Dhaka
+=|Asia/Harbin|Asia/Shanghai
+=|Asia/Istanbul|Europe/Istanbul
+=|Asia/Kashgar|Asia/Urumqi
+=|Asia/Katmandu|Asia/Kathmandu
+=|Asia/Macao|Asia/Macau
+=|Asia/Rangoon|Asia/Yangon
+=|Asia/Saigon|Asia/Ho_Chi_Minh
+=|Asia/Tel_Aviv|Asia/Jerusalem
+=|Asia/Thimbu|Asia/Thimphu
+=|Asia/Ujung_Pandang|Asia/Makassar
+=|Asia/Ulan_Bator|Asia/Ulaanbaatar
+=|Atlantic/Faeroe|Atlantic/Faroe
+=|Atlantic/Jan_Mayen|Europe/Berlin
+=|Australia/ACT|Australia/Sydney
+=|Australia/Canberra|Australia/Sydney
+=|Australia/Currie|Australia/Hobart
+=|Australia/LHI|Australia/Lord_Howe
+=|Australia/NSW|Australia/Sydney
+=|Australia/North|Australia/Darwin
+=|Australia/Queensland|Australia/Brisbane
+=|Australia/South|Australia/Adelaide
+=|Australia/Tasmania|Australia/Hobart
+=|Australia/Victoria|Australia/Melbourne
+=|Australia/West|Australia/Perth
+=|Australia/Yancowinna|Australia/Broken_Hill
+=|Brazil/Acre|America/Rio_Branco
+=|Brazil/DeNoronha|America/Noronha
+=|Brazil/East|America/Sao_Paulo
+=|Brazil/West|America/Manaus
+=|Canada/Atlantic|America/Halifax
+=|Canada/Central|America/Winnipeg
+=|Canada/Eastern|America/Toronto
+=|Canada/Mountain|America/Edmonton
+=|Canada/Newfoundland|America/St_Johns
+=|Canada/Pacific|America/Vancouver
+=|Canada/Saskatchewan|America/Regina
+=|Canada/Yukon|America/Whitehorse
+=|Chile/Continental|America/Santiago
+=|Chile/EasterIsland|Pacific/Easter
+=|Europe/Belfast|Europe/London
+=|Europe/Kiev|Europe/Kyiv
+=|Europe/Nicosia|Asia/Nicosia
+=|Europe/Tiraspol|Europe/Chisinau
+=|Europe/Uzhgorod|Europe/Kyiv
+=|Europe/Zaporozhye|Europe/Kyiv
+=|Mexico/BajaNorte|America/Tijuana
+=|Mexico/BajaSur|America/Mazatlan
+=|Mexico/General|America/Mexico_City
+=|Pacific/Enderbury|Pacific/Kanton
+=|Pacific/Johnston|Pacific/Honolulu
+=|Pacific/Ponape|Pacific/Guadalcanal
+=|Pacific/Samoa|Pacific/Pago_Pago
+=|Pacific/Truk|Pacific/Port_Moresby
+=|Pacific/Yap|Pacific/Port_Moresby
+=|US/Alaska|America/Anchorage
+=|US/Aleutian|America/Adak
+=|US/Arizona|America/Phoenix
+=|US/Central|America/Chicago
+=|US/East-Indiana|America/Indiana/Indianapolis
+=|US/Eastern|America/New_York
+=|US/Hawaii|Pacific/Honolulu
+=|US/Indiana-Starke|America/Indiana/Knox
+=|US/Michigan|America/Detroit
+=|US/Mountain|America/Denver
+=|US/Pacific|America/Los_Angeles
+=|US/Samoa|Pacific/Pago_Pago
