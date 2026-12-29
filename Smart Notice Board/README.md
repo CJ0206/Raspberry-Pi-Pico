@@ -15,7 +15,7 @@ The connection between the Raspberry Pi Pico and I2C LCD is straightforward as s
 
 | I2C LCD Display | Raspberry Pi Pico W |
 | ------------- | ------------- |
-| VCC	VBUS pin. | This is the power from the microUSB bus (5-volts). |
+| VCC | VBUS (5 volts from the USB port) |
 | SDA	| GP0 (I2C0 SDA) |
 | SCL	| GP1 (I2C0 SCL) |
 | GND	| GND |
@@ -26,16 +26,22 @@ The code is divided into four parts. Namely, the parts are i2c_lcd.py, lcd_api.p
 
 `secrets.py` is used to set up the Wi-Fi network by providing the SSID and password. You will need to update the Wi-Fi SSID and password in the code with your network.
 
-Row 17 of `main.py` sets our SDA pin, while row 18 sets our SCL pin.
+`LCD_SDA` and `LCD_SCL` in `main.py` set the pins for the LCD. Its I2C address is found automatically.
 
-Rather than type a new message each time I set up a few buttons which automatically post a message, if you wanted to update or create your own change the name and value:
- - (i.e. line 173) `<input type="hidden" name="free" value="true"><input type="submit" value="Free &#x1F513;">`
- - The `name` will be the button name, `value` will be what is displayed on the webpage.
- - Change `elif "free=true" in body:` (i.e. line 223) from `free` to your chosen button name, `resp` (i.e. line 226) to your chosen status, and `lcd.putstr(chr(0)+chr(0)+chr(0)+chr(0)+chr(4))` (i.e. line 229) to any characters you want on the second row.
+`WIFI_COUNTRY` in `main.py` is set to `GB`. Change it to your own two letter country code if you are outside the UK.
 
-Any custom messages submitted through the webform will be limited to 16 characters, the input is limited so a longer inpout cannot be entered.
+The LCD shows the notice board's IP address once it is connected. If the Wi-Fi drops, the board reconnects by itself and leaves your message on the screen.
+
+Rather than type a new message each time I set up a few buttons which automatically post a message. To change one, or add your own:
+ - In the `html` section, copy or edit a button such as `<input type="hidden" name="free" value="true"><input type="submit" value="Free &#x1F513;">`. The `name` of the hidden input is the button name, and the `value` of the submit input is what is shown on the web page.
+ - Near the end of the file, copy or edit the matching `elif form.get("free") == "true":` section. Change `free` to your button name and `resp` to your status, up to 16 characters.
+ - The second part of `show(resp, chr(0) * 4 + chr(4))` is what goes on the second row. `chr(0)` to `chr(7)` are the custom characters: face, skull, walking, lock, unlock, bell, speaker and robot.
+
+Any custom messages submitted through the webform will be limited to 16 characters, and anything longer is cut short.
 
 ## Send a POST request to the microcontroller that updates the LCD
+
+There is no password, so anyone on your network can change the message. Don't make the board available from the internet.
 
 The system can also accept post requests to update the LCD, for example you can set the status to `Hello world!` using CURL:
 ```

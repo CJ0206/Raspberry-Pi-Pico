@@ -1,6 +1,6 @@
 # Pico-RGB-Keypad <a href='https://ko-fi.com/christianjameswatkins' target='_blank'><img height='35' align='right' style='border:0px;height:46px;' src='https://storage.ko-fi.com/cdn/kofi1.png?v1' border='0' alt='Buy Me a Coffee at ko-fi.com' /></a>
 
-This project used the [Pico RGB Keypad Base](https://shop.pimoroni.com/products/pico-rgb-keypad-base?variant=32369517166675) as a 4 layerd, 12 key macro keypad (4 * 12 = 48 usable keys).
+This project used the [Pico RGB Keypad Base](https://shop.pimoroni.com/products/pico-rgb-keypad-base?variant=32369517166675) as a 4 layered, 12 key macro keypad (4 * 12 = 48 usable keys).
 
 ![image](https://github.com/user-attachments/assets/438fed37-d691-4ad6-a2e1-42421bc10cae)
 
@@ -8,20 +8,22 @@ This project used the [Pico RGB Keypad Base](https://shop.pimoroni.com/products/
 The Pico comes with micro python installed, but at the time I wrote the software, micro-python did not yet fully support the key-pad, so I installed Adafruit’s circuit python onto the Pico. Here are the instructions, original credit for these go to ColinD from the Pimoroni forums, I have updated them here:
 
 1. Connect your Keypad to your computer via USB while holding down the onboard button. The Pico will appear as a storage drive on the computer.
-2. Download latest release (or lastest stable) from [Pico](https://circuitpython.org/board/raspberry_pi_pico/) or [Pico W](https://circuitpython.org/board/raspberry_pi_pico_w/) download.
+2. Download latest release (or latest stable) from [Pico](https://circuitpython.org/board/raspberry_pi_pico/) or [Pico W](https://circuitpython.org/board/raspberry_pi_pico_w/) download.
 3. Copy the UF2 file to the Pico top level directory.
 4. The Pico reboots automatically.
 
-We still need two libraries to ensure that we can use the RGB Keypad. The adafruit_dotstar library that drives the leds under the keys and the adafruit_hid (human interface device = keyboard) library, that makes the device appear as a keyboard to the computer that it is connected to. To install these libraries:
+We still need some libraries to ensure that we can use the RGB Keypad. The adafruit_dotstar library that drives the leds under the keys and the adafruit_hid (human interface device = keyboard) library, that makes the device appear as a keyboard to the computer that it is connected to. To install these libraries:
 
-From the [July 30, 2024 auto-release adafruit/Adafruit_CircuitPython_Bundle on GitHub](https://github.com/adafruit/Adafruit_CircuitPython_Bundle/releases/tag/20240730), download the [adafruit-circuitpython-bundle-py-20210403.zip](https://github.com/adafruit/Adafruit_CircuitPython_Bundle/releases/download/20240730/adafruit-circuitpython-bundle-py-20240730.zip) file to your computer.
+You can use the copies in this project's [lib](lib) folder, or get the current versions from the [latest Adafruit CircuitPython bundle](https://github.com/adafruit/Adafruit_CircuitPython_Bundle/releases/latest). Download the file named `adafruit-circuitpython-bundle-py-` followed by a date.
 
 Unzip the file (this may take a while) and copy the following into the lib folder on the Pico drive:
 - The `adafruit_hid` folder and all its contents.
 - The `adafruit_dotstar.py` file.
 - The `adafruit_pixelbuf.py` file.
 
-The last step is to save the [code.py](code.py) onto the top level of the Pico. To get it to run at bootup up name the file code.py
+The last step is to save the [code.py](code.py) onto the top level of the Pico. To get it to run at boot up, name the file `code.py`.
+
+When the keypad starts, choose a layer with one of the four layer keys. The other keys do nothing until you do.
 
 ## How to configure the software
 Keys are defined in sets of 12, in the button_set{} array. You only need to define the keys you want to program. All other keys will be automatically set to empty and not lit.
@@ -37,16 +39,16 @@ The first entry on the right hand side of the `=` is either a Keyboard sequence 
 For media control keys, these needed to be defined manually at the start of line 38, I have left a few unused common controls in the code which can be used or expanded upon. These can be seen on line 189 - 195:
 
 ```
-button_set[13] = [234, 0, 0, _blue] # Volume Up
+button_set[13] = [234, 0, 0, _blue] # Volume Down
 button_set[9] = [266, 0, 1, _orange] # Mute Volume
-button_set[5] = [233, 0, 0, _blue] # Volume Down
+button_set[5] = [233, 0, 0, _blue] # Volume Up
 
 button_set[14] = [180, 0, 0, _blue] # Rewind
 button_set[10] = [205, 0, 1, _orange] # Play/Pause
 button_set[6] = [179, 0, 0, _blue] # Fast Forward
 ```
 
-The extended function keys also needed to be manually defined by their HID values from line 165, you could add to these or change them to F1 - F12 but my keyboard already has a function row and I wanted to expand on it, this can be useful for things such as setting hotkeys in OBS. The code has been implimented on the 4th button set:
+The extended function keys also needed to be manually defined by their HID values from line 165, you could add to these or change them to F1 - F12 but my keyboard already has a function row and I wanted to expand on it, this can be useful for things such as setting hotkeys in OBS. The code has been implemented on the 4th button set:
 
 ```
 button_set[60] = [F13, 0, 0, _blue] # F13
@@ -88,16 +90,16 @@ The following line disables the drive launching, meaning you will need to either
 storage.disable_usb_drive()  
 ```
 
-I did not like the keypad showing as Pico W in the device menager, when searching I found there had been a PR to allow users to set the interface name (note `import usb_hid` needs to be at the top of the file):
+I did not like the keypad showing as Pico W in the device manager, when searching I found there had been a PR to allow users to set the interface name (note `import usb_hid` needs to be at the top of the file):
 ```
 usb_hid.set_interface_name("CJs Macro Pad")
 ```
 
-The above change does not always work due to the vendor and product ID's, from a comment on GitHub I decided to try and set my own using their example which worked. You can decide your own name and manufacturer, make sure any VID or PID you set is valid or you will get an error in `boot_output.txt` (note `import supervisor` needs to be at the top of the file):
+The above change does not always work due to the vendor and product ID's, from a comment on GitHub I decided to try and set my own using their example which worked. You can decide your own name and manufacturer, make sure any VID or PID you set is valid or you will get an error in `boot_out.txt` (note `import supervisor` needs to be at the top of the file):
 ```
 supervisor.set_usb_identification(manufacturer='CJ', product='CJs Macro Pad', vid=0xC116, pid=0x1316)
 ```
 I went for a vendor ID of C 10 (J) 16 (P) for CJ Pico and a product ID of 13 (M) 16 (P) for Macro Pad.
 
 ## safemode.py
-This file is completely optional, if an error occurs and forces the Pico into safe mode it will reboot the board as if a reset button has been pressed. This will hopfully mitigate any errors caused by a dodgy USB cable or hub and allow the board to boot correctly on the second attempt.
+This file is completely optional, if an error occurs and forces the Pico into safe mode it will reboot the board as if a reset button has been pressed. This will hopefully mitigate any errors caused by a dodgy USB cable or hub and allow the board to boot correctly on the second attempt.

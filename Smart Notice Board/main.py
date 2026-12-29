@@ -11,38 +11,55 @@ from machine import I2C
 from lcd_api import LcdApi
 from i2c_lcd import I2cLcd
 
-LCD_ADDR = 0x27
 LCD_NUM_ROWS = 2
 LCD_NUM_COLS = 16
 LCD_SDA = 0
 LCD_SCL = 1
 
 i2c = I2C(0, sda=machine.Pin(LCD_SDA), scl=machine.Pin(LCD_SCL), freq=400000)
+found = i2c.scan()
+LCD_ADDR = found[0] if found else 0x27  # Find the LCD, or try the usual address
 lcd = I2cLcd(i2c, LCD_ADDR, LCD_NUM_ROWS, LCD_NUM_COLS)
-lcd.putstr('Connect to WiFi')
 
-rp2.country('IN')
+WIFI_COUNTRY = 'GB'  # Your two letter country code
+CLIENT_TIMEOUT = 3  # Seconds to wait for a browser to send its request
+MAX_REQUEST = 4096  # Largest request to accept, in bytes
+
+rp2.country(WIFI_COUNTRY)
 wlan = network.WLAN(network.STA_IF)
 wlan.active(True)
-wlan.connect(secrets.ssid, secrets.pwd)
 
-print('Connecting to WiFi...')
-max_wait = 10
-while max_wait > 0:
-    if wlan.status() < 0 or wlan.status() >= 3:
-        break
-    max_wait -= 1
-    time.sleep(1)
+def show(line1, line2=''):
+    lcd.clear()
+    lcd.move_to(0, 0)
+    lcd.putstr(line1)
+    if line2:
+        lcd.move_to(0, 1)
+        lcd.putstr(line2)
 
-if wlan.status() != 3:
-    print('Could not connect!')
+def connect_wifi(use_lcd):
+    # Keep trying until connected, then return the IP address
+    while True:
+        print('Connecting to WiFi...')
+        if use_lcd:
+            show('Connect to WiFi')
+        wlan.connect(secrets.ssid, secrets.pwd)
+        for _ in range(15):
+            if wlan.status() < 0 or wlan.status() >= 3:
+                break
+            time.sleep(1)
+        if wlan.isconnected():
+            ip = wlan.ifconfig()[0]
+            print('Connected with WiFi, ip = ' + ip)
+            return ip
+        print('Could not connect! Trying again in 5 seconds')
+        if use_lcd:
+            show('WiFi failed', 'Trying again...')
+        wlan.disconnect()
+        time.sleep(5)
 
-print('Connected with WiFi')
-status = wlan.ifconfig()
-ipserv = status[0]
-print('ip = ' + ipserv)
-lcd.clear()
-lcd.putstr(ipserv)
+ipserv = connect_wifi(True)
+show(ipserv)
 
 html = """<!DOCTYPE html>
 <html lang="en">
@@ -135,8 +152,8 @@ html = """<!DOCTYPE html>
     <table>
       <tr>
         <th><form method="post"><input type="hidden" name="free" value="true"><input type="submit" value="Free &#x1F513;"></form></th>
-        <th><form method="post"><input type="hidden" name="away" value="true"><input type="submit" value="Away &#128276"></form></th>
-        <th><form method="post"><input type="hidden" name="brb" value="true"><input type="submit" value="BRB &#128276"></form></th>
+        <th><form method="post"><input type="hidden" name="away" value="true"><input type="submit" value="Away &#128276;"></form></th>
+        <th><form method="post"><input type="hidden" name="brb" value="true"><input type="submit" value="BRB &#128276;"></form></th>
       </tr>
       <tr>
         <th><form method="post"><input type="hidden" name="call" value="true"><input type="submit" value="Call &#128274;"></form></th>
@@ -177,11 +194,50 @@ def txtDecode(txt):
         i += 1
     return res
 
+def read_request(cl):
+    # Read a whole request, which can arrive in several parts.
+    # Returns the first line and the body.
+    data = b''
+    while b'\r\n\r\n' not in data:
+        part = cl.recv(1024)
+        if not part or len(data) > MAX_REQUEST:
+            return '', ''
+        data += part
+    head, body = data.split(b'\r\n\r\n', 1)
+    lines = head.split(b'\r\n')
+    length = 0
+    for line in lines[1:]:
+        if line.lower().startswith(b'content-length:'):
+            length = min(int(line.split(b':', 1)[1]), MAX_REQUEST)
+    while len(body) < length:
+        part = cl.recv(1024)
+        if not part:
+            break
+        body += part
+    return to_text(lines[0]), to_text(body)
+
+def to_text(data):
+    return ''.join(chr(b) for b in data)
+
+def read_form(body):
+    # Turn "free=true&Message=Hello" into {"free": "true", "Message": "Hello"}
+    form = {}
+    for pair in body.split('&'):
+        if '=' in pair:
+            name, value = pair.split('=', 1)
+            form[name] = txtDecode(value)
+    return form
+
+def escape(txt):
+    # Stop a message being treated as HTML on the web page
+    return txt.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+
 addr = socket.getaddrinfo('0.0.0.0', 80)[0][-1]
 s = socket.socket()
 s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
 s.bind(addr)
 s.listen(1)
+s.settimeout(10)  # Stop waiting now and then to check the WiFi
 
 print('Connection with ', addr)
 
@@ -203,90 +259,69 @@ lcd.custom_char(6, speaker)
 lcd.custom_char(7, robot)
 
 while True:
+    if not wlan.isconnected():
+        # Leave the current message on the LCD while reconnecting
+        old_ip = ipserv
+        ipserv = connect_wifi(False)
+        if current_display_content == old_ip:
+            show(ipserv)
+            current_display_content = ipserv
+
     try:
         cl, addr = s.accept()
+    except OSError:
+        continue  # Nobody connected, so check the WiFi and wait again
+
+    try:
+        cl.settimeout(CLIENT_TIMEOUT)
         print('Client connected from', addr)
 
-        request = cl.recv(1024)
-        req = str(request)[2:-1]
-        if req[0:5] == 'POST ':
-            body_start = req.find('\r\n\r\n') + 4
-            body = req[body_start:]
-            if "reset=true" in body:
+        request_line, body = read_request(cl)
+        if not request_line:
+            continue
+        if request_line.startswith('POST '):
+            form = read_form(body)
+            if form.get("reset") == "true":
                 print("Reset button clicked")
-                lcd.clear()
-                status = wlan.ifconfig()
-                ipserv = status[0]
-                lcd.putstr(ipserv + ' ' + chr(7))
+                ipserv = wlan.ifconfig()[0]
+                show((ipserv + ' ' + chr(7))[:16])
                 current_display_content = ipserv  # Update current display content
             # Add other conditions to update current_display_content based on actions
-            elif "free=true" in body:
-                lcd.clear()
-                lcd.move_to(0, 0)
-                resp="Free"
-                lcd.putstr(resp)
-                lcd.move_to(0, 1)
-                lcd.putstr(chr(0)+chr(0)+chr(0)+chr(0)+chr(4))
-                current_display_content = resp+' &#x1F513;'
-            elif "away=true" in body:
-                lcd.clear()
-                lcd.move_to(0, 0)
-                resp="Away"
-                lcd.putstr(resp)
-                lcd.move_to(0, 1)
-                lcd.putstr(chr(2)+chr(2)+chr(2)+chr(2)+chr(5))
-                current_display_content = resp+' &#128276'
-            elif "brb=true" in body:
-                lcd.clear()
-                lcd.move_to(0, 0)
-                resp="Be right back..."
-                lcd.putstr(resp)
-                lcd.move_to(0, 1)
-                lcd.putstr(chr(2)+chr(2)+chr(2)+chr(2)+chr(2)+chr(2)+chr(2)+chr(2)+chr(2)+chr(2)+chr(2)+chr(2)+chr(2)+chr(5))
-                current_display_content = resp+' &#128276'
-            elif "call=true" in body:
-                lcd.clear()
-                lcd.move_to(0, 0)
-                resp="ON A CALL!"
-                lcd.putstr(resp)
-                lcd.move_to(0, 1)
-                lcd.putstr(chr(1)+chr(1)+chr(1)+chr(1)+chr(1)+chr(1)+chr(1)+chr(1)+chr(1)+chr(1)+chr(3))
-                current_display_content = resp+' &#128274;'
-            elif "busy=true" in body:
-                lcd.clear()
-                lcd.move_to(0, 0)
-                resp="BUSY!"
-                lcd.putstr(resp)
-                lcd.move_to(0, 1)
-                lcd.putstr(chr(1)+chr(1)+chr(1)+chr(1)+chr(1)+chr(3))
-                current_display_content = resp+' &#128274;'
-            elif "dnd=true" in body:
-                lcd.clear()
-                lcd.move_to(0, 0)
-                resp="DO NOT DISTURB!"
-                lcd.putstr(resp)
-                lcd.move_to(0, 1)
-                lcd.putstr(chr(1)+chr(1)+chr(1)+chr(1)+chr(1)+chr(1)+chr(1)+chr(1)+chr(1)+chr(1)+chr(1)+chr(1)+chr(1)+chr(1)+chr(1)+chr(3))
-                current_display_content = resp+' &#128274;'
-            else:
-                # Find the start of the message parameter
-                param_start = body.find('Message=')
-                if param_start != -1:
-                    # Extract the message
-                    message = body[param_start + len('Message='):]
-                    # Decode the message
-                    message = message.split('&')[0]
-                    message = message.replace('+', ' ')
-                    resp = (txtDecode(message) + 16 * ' ')[:16]
-                    lcd.clear()
-                    lcd.move_to(0, 0)
-                    lcd.putstr(resp)
-                    current_display_content = resp
-                    
-        cl.send('HTTP/1.0 200 OK\r\nContent-type: text/html\r\n\r\n')
-        # Include current_display_content in the HTML response
-        cl.send(html.replace("{current_display_content}", current_display_content))
-        cl.close()
+            elif form.get("free") == "true":
+                resp = "Free"
+                show(resp, chr(0) * 4 + chr(4))
+                current_display_content = resp + ' &#x1F513;'
+            elif form.get("away") == "true":
+                resp = "Away"
+                show(resp, chr(2) * 4 + chr(5))
+                current_display_content = resp + ' &#128276;'
+            elif form.get("brb") == "true":
+                resp = "Be right back..."
+                show(resp, chr(2) * 13 + chr(5))
+                current_display_content = resp + ' &#128276;'
+            elif form.get("call") == "true":
+                resp = "ON A CALL!"
+                show(resp, chr(1) * 10 + chr(3))
+                current_display_content = resp + ' &#128274;'
+            elif form.get("busy") == "true":
+                resp = "BUSY!"
+                show(resp, chr(1) * 5 + chr(3))
+                current_display_content = resp + ' &#128274;'
+            elif form.get("dnd") == "true":
+                resp = "DO NOT DISTURB!"
+                show(resp, chr(1) * 15 + chr(3))
+                current_display_content = resp + ' &#128274;'
+            elif "Message" in form:
+                message = form["Message"][:16]
+                show(message)
+                current_display_content = escape(message)
 
-    except OSError as e:
+        cl.sendall(b'HTTP/1.0 200 OK\r\nContent-type: text/html\r\n\r\n')
+        # Include current_display_content in the HTML response
+        cl.sendall(html.replace("{current_display_content}", current_display_content).encode())
+
+    except (OSError, ValueError) as e:
+        # The browser was too slow, went away, or sent something invalid
+        print('Request failed:', e)
+    finally:
         cl.close()

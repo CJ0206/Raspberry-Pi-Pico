@@ -186,9 +186,9 @@ button_set[12] = ["Keycode.CONTROL,Keycode.SHIFT,Keycode.M", 0, 1, _red] # Mute 
 button_set[8] = ["Keycode.CONTROL,Keycode.SHIFT,Keycode.O", 0, 1, _purple] # Video toggle in Teams
 button_set[4] = ["Keycode.CONTROL,Keycode.SHIFT,Keycode.K", 0, 1, _orange] # Raise hand toggle in Teams
 
-button_set[13] = [234, 0, 0, _blue] # Volume Up
+button_set[13] = [234, 0, 0, _blue] # Volume Down
 button_set[9] = [266, 0, 1, _orange] # Mute Volume
-button_set[5] = [233, 0, 0, _blue] # Volume Down
+button_set[5] = [233, 0, 0, _blue] # Volume Up
 
 button_set[14] = [180, 0, 0, _blue] # Rewind
 button_set[10] = [205, 0, 1, _orange] # Play/Pause
@@ -305,7 +305,7 @@ while True:
         latch = [0] * 16  # Setup
         held[_set] = 1
         
-    else:
+    elif _set < 4:  # Ignore the macro keys until a set has been chosen
         for i in range(4, 16):
             if pressed[i] and button_set[i + (_set * 16)][0] != "empty":
                 # If we get here we have something to do.

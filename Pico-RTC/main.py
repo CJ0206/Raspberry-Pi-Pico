@@ -12,6 +12,10 @@ from secrets import WIFI_SSID, WIFI_PASSWORD
 NTP_DELTA = 2208988800
 ntp_host = ["0.uk.pool.ntp.org", "1.uk.pool.ntp.org", "2.uk.pool.ntp.org", "3.uk.pool.ntp.org"]
 
+# How often to sync the time again, in milliseconds
+RESYNC_INTERVAL = 6 * 60 * 60 * 1000  # 6 hours
+RESYNC_RETRY = 10 * 60 * 1000  # 10 minutes, if the last sync failed
+
 # Define time tuple indices
 tm_year = 0
 tm_mon = 1
@@ -39,6 +43,7 @@ def format_time(t):
     return "{:04}-{:02}-{:02} {:02}:{:02}:{:02}".format(t[0], t[1], t[2], t[3], t[4], t[5])
 
 def uk_time():
+    # The RTC is kept in UTC, so work out UK time from it each time it's needed
     now = time.time()  # Get current time in seconds since epoch
     year = time.localtime(now)[0]  # Get current year
 
@@ -59,8 +64,8 @@ def q_set_time():
     NTP_QUERY[0] = 0x1B
     time_is_set = False
     for host in ntp_host:
-        addr = socket.getaddrinfo(host, 123)[0][-1]
         try:
+            addr = socket.getaddrinfo(host, 123)[0][-1]
             s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
             try:
                 s.settimeout(1)
@@ -69,6 +74,9 @@ def q_set_time():
             finally:
                 s.close()
             val = struct.unpack("!I", msg[40:44])[0]
+            if val < NTP_DELTA:
+                print(f"Invalid time from {host}.")
+                continue
             t = val - NTP_DELTA
             tm = time.gmtime(t)
             print(f"UTC Time from NTP: {format_time(tm)}")
@@ -76,20 +84,11 @@ def q_set_time():
             machine.RTC().datetime((tm[0], tm[1], tm[2], tm[6] + 1, tm[3], tm[4], tm[5], 0))
             time_is_set = True
         except OSError as exc:
-            if exc.args[0] == 110:  # ETIMEDOUT
-                print(f"ETIMEDOUT for the host {host}.")
-                time_is_set = False
+            print(f"Could not get the time from {host}: {exc}")
         if time_is_set:
             break
     if time_is_set:
-        # Fetch time again after synchronization
-        utc_time = time.localtime()
-        print("UTC time after synchronization:", format_time(utc_time))
-        t = uk_time()
-        print("UK time after synchronization:", format_time(t))
-        # Update RTC with correct UK time
-        machine.RTC().datetime((t[tm_year], t[tm_mon], t[tm_mday], t[tm_wday] + 1, t[tm_hour], t[tm_min], t[tm_sec], 0))
-        print("Local time after synchronization:", format_time(time.localtime()))
+        print("UK time after synchronization:", format_time(uk_time()))
         print("NTP sync successful.")
         return True
     else:
@@ -142,12 +141,28 @@ def calculate_countdown(t):
     
     return "{:02}:{:02}".format(countdown_hours, countdown_minutes)
 
+def resync_time():
+    # Sync again, and return how long to wait before the next sync
+    if not wlan.isconnected():
+        # Reconnect in the background and try the sync again shortly
+        print("WiFi lost, reconnecting...")
+        wlan.connect(WIFI_SSID, WIFI_PASSWORD)
+        return RESYNC_RETRY
+    return RESYNC_INTERVAL if q_set_time() else RESYNC_RETRY
+
 def display_time_and_countdown():
     last_date = ""
     backlight_status = None  # Track the current backlight status
+    last_sync = time.ticks_ms()
+    sync_wait = RESYNC_INTERVAL
 
     while True:
-        t = time.localtime()  # Fetch current local time from RTC
+        # Keep the clock accurate by syncing it every few hours
+        if time.ticks_diff(time.ticks_ms(), last_sync) >= sync_wait:
+            sync_wait = resync_time()
+            last_sync = time.ticks_ms()
+
+        t = uk_time()  # Fetch the current UK time
         
         # Update the date display if it has changed
         new_date = "{:02}/{:02}/{}".format(t[tm_mday], t[tm_mon], t[tm_year])
@@ -172,12 +187,12 @@ def display_time_and_countdown():
 
         # Handle backlight based on time range
         if (t[tm_hour] >= 23 and t[tm_min] >= 00) or (t[tm_hour] < 7) or (t[tm_hour] == 7 and t[tm_min] < 30):
-            # Time is between 22:30 and 07:30 (next day), turn off the backlight
+            # Time is between 23:00 and 07:30 (next day), turn off the backlight
             if backlight_status != "off":
                 lcd.backlight_off()
                 backlight_status = "off"
         else:
-            # Time is between 07:30 and 22:30, turn on the backlight
+            # Time is between 07:30 and 23:00, turn on the backlight
             if backlight_status != "on":
                 lcd.backlight_on()
                 backlight_status = "on"
@@ -194,7 +209,7 @@ lcd.custom_char(0, bell_char)  # Load bell character into position 0
 while True:
     wifi_connected = False
     lcd.blink_cursor_on()
-    lcd.show_cursor()
+    lcd.clear()
     lcd.putstr("Connecting...")
     
     # Connect to WiFi
